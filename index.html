@@ -4,6 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Julia Meryl Meyerson · Mechanical Engineer</title>
+<meta name="description" content="Julia Meryl Meyerson is a mechanical engineering and robotics student at Carnegie Mellon University. Portfolio of research, internships, and class projects.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://merylmeyerson.github.io/website/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Julia Meryl Meyerson · Mechanical Engineer">
+<meta property="og:description" content="Mechanical engineering and robotics student at Carnegie Mellon University. Portfolio of research, internships, and class projects.">
+<meta property="og:url" content="https://merylmeyerson.github.io/website/">
+<meta property="og:image" content="https://merylmeyerson.github.io/website/images/about-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Julia Meryl Meyerson · Mechanical Engineer">
+<meta name="twitter:description" content="Mechanical engineering and robotics student at Carnegie Mellon University. Portfolio of research, internships, and class projects.">
+<meta name="twitter:image" content="https://merylmeyerson.github.io/website/images/about-photo.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Julia Meryl Meyerson",
+  "alternateName": "Meryl Meyerson",
+  "url": "https://merylmeyerson.github.io/website/",
+  "image": "https://merylmeyerson.github.io/website/images/about-photo.jpg",
+  "jobTitle": "Mechanical Engineering Student",
+  "email": "mailto:jmeyerso@andrew.cmu.edu",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Carnegie Mellon University"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/julia-meryl-meyerson/"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
 <style>
@@ -538,7 +569,7 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
         <div class="project-body">
           <div class="project-category">Research · CMU Honors Research</div>
           <div class="project-title">Current: Soft Interlocking Metasurfaces for Modular Soft Robotics</div>
-          <p class="project-desc">Developing soft, Lego-like interlocking metasurfaces (ILMs) as compliant, reversible connectors for modular soft robots, integrated into the OSCAR crawling robot platform.</p>
+          <p class="project-desc">Developing soft interlocking metasurfaces (ILMs), pressurized silicone bladder arrays that form reversible joints, as a compliant yet strong connector for the OSCAR modular soft robot.</p>
         </div>
       </div>
 
@@ -830,17 +861,34 @@ const projects = {
     cat: 'Research · CMU Honors Research',
     title: 'Current: Soft Interlocking Metasurfaces for Modular Soft Robotics',
     body: `<img src="images/project-metasurfaces.gif" alt="Interlocking metasurfaces for modular soft robotics" class="modal-img-full" style="width:100%;margin-bottom:1.25rem;">
-    <p style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">Existing modular soft robots rely on rigid or magnetic connectors that undermine their compliance. This project develops soft interlocking metasurfaces (ILMs): inflatable, Lego-like connectors that create reversible, tunable-stiffness attachments between modules. ILMs are being integrated into the OSCAR crawling robot platform in place of its magnetic joints to evaluate joint strength and maneuverability.</p>
+    <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">Modular soft robots (MSRs) adapt to changing environments by rearranging their modules, offering low cost, adaptability, and robustness to damage. Their connectors force a tradeoff: rigid connectors (magnets, glue, vacuum, electrostatic) are strong but stiff, while soft connectors stay compliant but are weak and understudied.</p>
+    <p style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">Soft interlocking metasurfaces (ILMs), inspired by the bulla organ in copepods, use pressurized silicone bladders to form non-permanent interlocking joints with well-documented connection strength. This project develops soft ILMs as a compliant yet structurally robust connector for OSCAR, a modular soft robot. Semester 1 delivered an initial prototype of a soft ILM interface.</p>
 
-    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Progress Update 1</h4>
+    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Electromechanical Integration</h4>
     <ul style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;padding-left:1.25rem;">
-      <li>Developed an electrical off-board pneumatic pump system with pressure sensor feedback for inflating soft ILM arrays of various sizes</li>
-      <li>Created custom connectors fabricated on a PolyJet printer for ILM arrays</li>
-      <li>Designed and built an example modular soft robotic connector prototype with bidirectional control</li>
+      <li>Replaced manual syringes with a programmable pneumatic system; a first Arduino-driven dual-pump design lacked flow and pressure for larger arrays</li>
+      <li>Redesigned around a single higher-flow pump (5 L/min, 120 kPa vs. 1.8 L/min, 55 kPa) with pressure sensor feedback and bang-bang control</li>
+      <li>Added passive deflation, a check valve, and a 12V supply, integrated into the OSCAR interface</li>
     </ul>
+
+    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Valving Strategies</h4>
+    <ul style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;padding-left:1.25rem;">
+      <li>Prototyped valve arrays from single-inlet 2×2 and 4×2 layouts to a 3×3 array with integrated pressure sensing</li>
+      <li>Developed a barbed 3×3 design to fix leakage, giving the first fully functional single-inlet, compact array with pressure feedback</li>
+    </ul>
+
+    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Interface Design</h4>
+    <ul style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;padding-left:1.25rem;">
+      <li>Designed a custom mold to cast 3×3 silicone bladder arrays sized to the OSCAR terminals</li>
+      <li>Designed a rigid interface housing to replace OSCAR's magnetic interface, holding two opposing 3×3 arrays with electronics kept off-board</li>
+      <li>Demonstrated the housing inflating and deflating as a functional interlocking joint</li>
+    </ul>
+
+    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Next Semester</h4>
+    <p style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">Experimentally evaluate joint strength and compliance, complete full system integration on OSCAR, and develop a programmable array through a matrix of valves, potentially as a fully on-board system.</p>
     <img src="images/project-metasurfaces.png" alt="Interlocking metasurfaces for modular soft robotics detail" style="width:100%;margin-bottom:1.25rem;">
 
-    <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:1.25rem;"><span class="tag">Soft Robotics</span><span class="tag">Metasurfaces</span><span class="tag">Modular Design</span><span class="tag">Pneumatics</span><span class="tag">Inflatable Structures</span></div>`
+    <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:1.25rem;"><span class="tag">Soft Robotics</span><span class="tag">Metasurfaces</span><span class="tag">Pneumatics</span><span class="tag">Silicone Casting</span><span class="tag">Arduino</span><span class="tag">CAD</span></div>`
   },
   scrapbot: {
     cat: 'Capstone · CMU Mechanical Engineering',

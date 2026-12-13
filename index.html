@@ -251,7 +251,7 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
       <div class="hero-tag fade-up fade-up-1">Mechanical Engineer · Robotics · CMU 2027</div>
       <h1 class="fade-up fade-up-2">Julia Meryl<br><span class="last-name">Meyerson</span><br><span style="font-size:0.38em;font-weight:400;color:var(--muted);-webkit-text-stroke:0;letter-spacing:0.05em;font-family:'DM Sans',sans-serif;">(Meryl)</span></h1>
       <p class="hero-desc fade-up fade-up-3">
-        Senior at Carnegie Mellon studying mechanical engineering and robotics. Internships at Caterpillar, RST Automation, and Symbotic.
+        Senior at Carnegie Mellon studying mechanical engineering and robotics. Internships at Caterpillar, RST Automation, Symbotic, and FuturHand Robotics.
       </p>
       <div class="hero-actions fade-up fade-up-4">
         <a href="#projects" class="btn-primary">View Projects</a>
@@ -276,7 +276,7 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
       <h2 style="font-size:1.5rem;margin-bottom:0.5rem;">About</h2>
 
       <p>Senior at Carnegie Mellon studying Mechanical Engineering and Robotics.</p>
-      <p>Past internships at <strong>Symbotic</strong> (mechatronics intern on mobile hardware innovation team), <strong>Caterpillar</strong> (fuel system mechatronics) and <strong>RST Automation</strong>. Research on interlocking metasurfaces for modular soft robotics, assistive robotic hip and ankle  exoskeletons, and unmanned ground vehicles for substation inspection. </p>
+      <p>Currently a part-time mechanical design engineering intern at <strong>FuturHand Robotics</strong>. Past internships at <strong>Symbotic</strong> (mechatronics intern on mobile hardware innovation team), <strong>Caterpillar</strong> (fuel system mechatronics) and <strong>RST Automation</strong>. Research on interlocking metasurfaces for modular soft robotics, assistive robotic hip and ankle  exoskeletons, and unmanned ground vehicles for substation inspection. </p>
       <p>Outside class I TA 120+ students in Mechanics I and II, co-lead a 100+ person team designing and building full one-story Spring Carnival booths with working electricity, and am a member of Apex Buggy racing carbon fiber gravity vehicles.</p>
       <p>I am seeking internships and full-time mechanical engineering or robotics roles after graduation.</p>
       <div class="skills-grid">
@@ -348,6 +348,8 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
           <li><span class="course-num">36220</span> Engineering Statistics and Quality Control</li>
           <li><span class="course-num">24391/92</span> Mechanical Engineering Project</li>
           <li><span class="course-num">24302</span> Professional Development for Mechanical Engineers</li>
+          <li><span class="course-num">24452</span> Mechanical Systems Experimentation</li>
+          <li><span class="course-num">24650</span> Applied Finite Element Analysis</li>
         </ul>
       </div>
       <div class="class-group">
@@ -360,6 +362,8 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
           <li><span class="course-num">16384</span> Robot Kinematics and Dynamics</li>
           <li><span class="course-num">16663</span> F1Tenth Autonomous Racing</li>
           <li><span class="course-num">16730</span> Robotics Business</li>
+          <li><span class="course-num">16467</span> Introduction to Human-Robot Interaction</li>
+          <li><span class="course-num">16880</span> Engineering Haptic Interfaces</li>
           <li><span class="course-num">24678</span> Special Topics: Computer Vision for Engineers </li>
         </ul>
       </div>
@@ -411,6 +415,15 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
     <div>
       <h3 style="font-family:'DM Sans',sans-serif;font-size:0.8rem;color:var(--accent2);font-weight:600;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.75rem;">Industry</h3>
       <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <div class="timeline-company">FuturHand Robotics</div>
+            <div class="timeline-date">Spring 2027</div>
+          </div>
+          <div class="timeline-role">Mechanical Design Engineering Intern · Part-Time</div>
+          <div class="timeline-location">📍 Pittsburgh, PA</div>
+        </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-meta">
@@ -564,7 +577,7 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
       <!-- METASURFACES -->
       <div class="project-card" data-cat="research" onclick="openModal('metasurfaces')">
         <div class="project-img">
-          <img src="images/project-metasurfaces.gif" alt="Interlocking metasurfaces for modular soft robotics" style="width:100%;height:100%;object-fit:cover;">
+          <img src="images/ilm-functional-test.jpg" alt="Soft ILM bladder array inflated in the rigid interface" style="width:100%;height:100%;object-fit:cover;">
         </div>
         <div class="project-body">
           <div class="project-category">Research · CMU Honors Research</div>
@@ -860,7 +873,8 @@ const projects = {
   metasurfaces: {
     cat: 'Research · CMU Honors Research',
     title: 'Current: Soft Interlocking Metasurfaces for Modular Soft Robotics',
-    body: `<img src="images/project-metasurfaces.gif" alt="Interlocking metasurfaces for modular soft robotics" class="modal-img-full" style="width:100%;margin-bottom:1.25rem;">
+    body: `<img src="images/ilm-functional-test.jpg" alt="Soft ILM bladder array inflated in the rigid interface" class="modal-img-full" style="width:100%;">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Functional testing of the rigid interface, with the bladder array inflated to form an interlocking joint alongside the pneumatic actuation hardware.</p>
     <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">Modular soft robots (MSRs) adapt to changing environments by rearranging their modules, offering low cost, adaptability, and robustness to damage. Their connectors force a tradeoff: rigid connectors (magnets, glue, vacuum, electrostatic) are strong but stiff, while soft connectors stay compliant but are weak and understudied.</p>
     <p style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">Soft interlocking metasurfaces (ILMs), inspired by the bulla organ in copepods, use pressurized silicone bladders to form non-permanent interlocking joints with well-documented connection strength. This project develops soft ILMs as a compliant yet structurally robust connector for OSCAR, a modular soft robot. Semester 1 delivered an initial prototype of a soft ILM interface.</p>
 
@@ -870,12 +884,16 @@ const projects = {
       <li>Redesigned around a single higher-flow pump (5 L/min, 120 kPa vs. 1.8 L/min, 55 kPa) with pressure sensor feedback and bang-bang control</li>
       <li>Added passive deflation, a check valve, and a 12V supply, integrated into the OSCAR interface</li>
     </ul>
+    <img src="images/ilm-pneumatics.jpg" alt="Pneumatic actuation hardware" style="width:100%;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Pneumatic actuation hardware. Left: initial dual-pump Arduino design. Right: updated single high-flow pump with pressure sensor and check valve.</p>
 
     <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Valving Strategies</h4>
     <ul style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;padding-left:1.25rem;">
       <li>Prototyped valve arrays from single-inlet 2×2 and 4×2 layouts to a 3×3 array with integrated pressure sensing</li>
       <li>Developed a barbed 3×3 design to fix leakage, giving the first fully functional single-inlet, compact array with pressure feedback</li>
     </ul>
+    <img src="images/ilm-valve-arrays.jpg" alt="Valve array prototypes" style="width:100%;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Valve array prototypes. Top: syringe-based implementation, 4×2 array, 2×2 array. Bottom: 3×3 array with pressure sensor, barbed 3×3 CAD, and fabricated barbed 3×3.</p>
 
     <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Interface Design</h4>
     <ul style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;padding-left:1.25rem;">
@@ -883,10 +901,15 @@ const projects = {
       <li>Designed a rigid interface housing to replace OSCAR's magnetic interface, holding two opposing 3×3 arrays with electronics kept off-board</li>
       <li>Demonstrated the housing inflating and deflating as a functional interlocking joint</li>
     </ul>
+    <img src="images/ilm-mold.jpg" alt="3x3 mold and cast bladder arrays" style="width:100%;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">3×3 mold design and fabrication: printed mold components (left) and cast silicone bladder arrays (right).</p>
+    <img src="images/ilm-interface-housing.jpg" alt="Rigid interface housing" style="width:100%;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Rigid interface housing. Left: CAD of the OSCAR module interface. Right: fabricated housing halves.</p>
+    <img src="images/ilm-bladder-arrays.jpg" alt="Assembled bladder arrays" style="width:100%;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Assembled 3×3 bladder arrays. Left: housing halves with mating bladder terminals. Right: opposing bladder arrays seated in the housing.</p>
 
     <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Next Semester</h4>
-    <p style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">Experimentally evaluate joint strength and compliance, complete full system integration on OSCAR, and develop a programmable array through a matrix of valves, potentially as a fully on-board system.</p>
-    <img src="images/project-metasurfaces.png" alt="Interlocking metasurfaces for modular soft robotics detail" style="width:100%;margin-bottom:1.25rem;">`
+    <p style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">Experimentally evaluate joint strength and compliance, complete full system integration on OSCAR, and develop a programmable array through a matrix of valves, potentially as a fully on-board system.</p>`
   },
   scrapbot: {
     cat: 'Capstone · CMU Mechanical Engineering',

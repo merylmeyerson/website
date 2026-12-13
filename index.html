@@ -676,7 +676,7 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
         <div class="project-body">
           <div class="project-category">Class Project · Robot Kinematics & Dynamics</div>
           <div class="project-title">Lightsaber-Wielding Robot Arm</div>
-          <p class="project-desc">Robot arm that wields a lightsaber, built for 16-384 Robot Kinematics and Dynamics.</p>
+          <p class="project-desc">Programmed a 7-DOF xArm7 to wield a lightsaber, building forward, differential, and inverse kinematics from scratch, plus plane detection and a crescent-moon sword flourish.</p>
         </div>
       </div>
 
@@ -1020,7 +1020,7 @@ const projects = {
     cat: 'Class Project · Robot Kinematics & Dynamics',
     title: 'Lightsaber-Wielding Robot Arm',
     body: `<img src="images/project-lightsaber.jpg" alt="Lightsaber-wielding robot arm" class="modal-img-full" style="width:100%;margin-bottom:1.25rem;">
-    <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">Robot arm that wields a lightsaber, built for 16-384 Robot Kinematics and Dynamics.</p>`
+    <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">For the 16-384 Robot Kinematics and Dynamics capstone (Fall 2026), my team of three programmed a 7-DOF xArm7 robot arm to wield a lightsaber, building its kinematics from scratch. We implemented forward kinematics from the arm's Denavit–Hartenberg parameters and derived the Jacobian, then used its pseudoinverse for inverse differential kinematics to step the end effector in any direction. For full inverse kinematics, we solved for joint angles with gradient descent and verified each solution through FK before sending it to the arm. For plane detection, we recorded the saber tip positions from the camera and fit a plane with SVD. The demo ends with our sword flourish, a smooth crescent-moon sweep of the blade. We also calibrated the gripper-to-tip transform, built ramped line and slerp-arc trajectories, and programmed a stab and a parry.</p>`
   },
   hikingchair: {
     cat: 'Class Project · Design & Manufacturing',

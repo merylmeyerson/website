@@ -136,6 +136,8 @@ h2{font-family:'DM Sans',sans-serif;font-size:clamp(1.7rem,4vw,2.8rem);font-weig
 /* BOOTH */
 .booth-intro{color:var(--muted);margin-bottom:2.5rem;max-width:650px;font-size:0.95rem;line-height:1.75;}
 .booth-year-block{margin-bottom:3.5rem;}
+.booth-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+.booth-grid .project-img{aspect-ratio:16/10;}
 .booth-year-header{font-family:'DM Sans',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:0.4rem;}
 .booth-year-sub{font-family:'DM Sans',sans-serif;font-size:0.8rem;color:var(--accent3);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;}
 .booth-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0.75rem;}
@@ -229,6 +231,7 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
   .about-grid{grid-template-columns:1fr;}
   .about-photo{width:100%;max-width:280px;}
   .projects-grid{grid-template-columns:1fr;}
+  .booth-grid{grid-template-columns:1fr;}
   .contact-grid{grid-template-columns:1fr;}
   .edu-card{grid-template-columns:1fr;}
   footer{flex-direction:column;gap:0.5rem;text-align:center;}
@@ -597,7 +600,7 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
       <!-- CAPSTONE SCRAP COLLECTOR -->
       <div class="project-card" data-cat="class" onclick="openModal('scrapbot')">
         <div class="project-img">
-          <img src="images/project-scrapbot.gif" alt="Autonomous metal scrap collector capstone" style="width:100%;height:100%;object-fit:cover;">
+          <img src="images/philup-hero.jpg" alt="PHIL-UP autonomous metal scrap collector" style="width:100%;height:100%;object-fit:cover;">
           <div class="award-badge">🏆 Best Overall Capstone</div>
         </div>
         <div class="project-body">
@@ -691,103 +694,27 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
   <h2>Booth Builds</h2>
   <p class="booth-intro">Every spring, CMU's Spring Carnival has student organizations design and build full one-story structures with working electricity. As Game & Prop Chair, I design and fabricate themed games and props.</p>
 
-  <div class="booth-year-block">
-    <div class="booth-year-header">Beauty and the Beast - 2026</div>
-    <div class="booth-year-sub">Spring Carnival 2026 · <span style="color:var(--accent);">1st Place Independent · 1st Place Overall</span></div>
-    <p class="booth-desc-text">"Enchanted Objects" — a three-stage interactive game plus themed props rounding out the experience. Each game uses a soldered Arduino Nano, DFPlayer Mini, speaker, and magnetic reed switches. All pieces designed in Solidworks, 3D printed, laser cut, painted, and built from wood.</p>
-
-    <div class="booth-gallery" style="margin-bottom:1.5rem;grid-template-columns:1fr 1fr;">
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-outside.jpg" alt="Booth exterior">
-        <div class="caption">Outside</div>
+  <div class="booth-grid" id="booth-grid">
+    <div class="project-card" onclick="openModal('booth2026')">
+      <div class="project-img">
+        <img src="images/booth-batb-outside.jpg" alt="Beauty and the Beast booth" style="width:100%;height:100%;object-fit:cover;">
+        <div class="award-badge">🏆 1st Place Overall</div>
       </div>
-      <div class="booth-gallery-item">
-        <div style="position:relative;width:100%;height:100%;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/orT6fhL9eJk" allowfullscreen></iframe></div>
-        <div class="caption">Inside</div>
+      <div class="project-body">
+        <div class="project-category">Spring Carnival 2026</div>
+        <div class="project-title">Beauty and the Beast</div>
+        <p class="project-desc">"Enchanted Objects": a three-stage interactive game (storybook, dining table, and enchanted rose puzzle) built with Arduino, reed switches, and synced music and lights.</p>
       </div>
     </div>
-
-    <p class="booth-desc-text"><strong>1&nbsp;&middot;&nbsp;The Storybook</strong> — A hinged wooden book with a reed switch. Opening the cover triggers a musical cue, starting the experience.</p>
-    <div class="booth-gallery" style="margin-bottom:1.5rem;grid-template-columns:1fr 1fr 1fr 1fr;">
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-book-progress.jpg" alt="Storybook in process">
-        <div class="caption">Book — in process</div>
+    <div class="project-card" onclick="openModal('booth2025')">
+      <div class="project-img">
+        <img src="images/booth-walle-full-1.jpg" alt="Wall-E booth" style="width:100%;height:100%;object-fit:cover;">
+        <div class="award-badge">🏆 1st Place Independent</div>
       </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-book-2.jpg" alt="Storybook detail">
-        <div class="caption">Book — detail</div>
-      </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-book.jpg" alt="Storybook finished">
-        <div class="caption">Book</div>
-      </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-book-3.jpg" alt="Storybook alternate view">
-        <div class="caption">Book — alternate view</div>
-      </div>
-    </div>
-
-    <p class="booth-desc-text"><strong>2&nbsp;&middot;&nbsp;The Dining Table</strong> — Players set the intricately decorated table with custom designed food props; reed switches beneath each position detect correct placement and trigger <em>Be Our Guest</em>.</p>
-    <div class="booth-gallery" style="margin-bottom:1.5rem;grid-template-columns:1fr 1fr 1fr 1fr;">
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-table-progress.jpg" alt="Table in process">
-        <div class="caption">Table — in process</div>
-      </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-props-cad.jpg.png" alt="Props CAD render">
-        <div class="caption">Props — CAD</div>
-      </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-table-built.jpg" alt="Table built">
-        <div class="caption">Table — built</div>
-      </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-table-final.jpg" alt="Final table">
-        <div class="caption">Table — final</div>
-      </div>
-    </div>
-
-    <p class="booth-desc-text"><strong>3&nbsp;&middot;&nbsp;The Enchanted Rose</strong> — A 3D magnetic jigsaw puzzle; reed switches detect when puzzle is solved. Completing it plays <em>Tale as Old as Time</em> while two semicircular programmable LED strips run a custom twinkling and fading sequence synced to the music.</p>
-    <div class="booth-gallery" style="margin-bottom:1.5rem;grid-template-columns:1fr 1fr 1fr 1fr;">
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-rose-cad.jpg" alt="Rose CAD render">
-        <div class="caption">Rose — CAD</div>
-      </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-rose-parts.jpg" alt="Rose puzzle parts">
-        <div class="caption">Rose — parts</div>
-      </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-rose-undone.jpg" alt="Rose puzzle undone">
-        <div class="caption">Rose — undone</div>
-      </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-batb-rose-done.jpg" alt="Rose puzzle completed">
-        <div class="caption">Rose — done</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="booth-year-block">
-    <div class="booth-year-header">Wall-E - 2025</div>
-    <div class="booth-year-sub">Spring Carnival 2025 · <span style="color:var(--accent);">1st Place Independent</span></div>
-    <p class="booth-desc-text">"Repair Wall-E" - players reconnect batteries to checkpoints through a magnetic maze to restore Wall-E's power, tracked on an Arduino-controlled LCD display. Designed in SolidWorks; fabricated with laser cutting, 3D printing, and custom circuitry.</p>
-    <div class="booth-gallery">
-      <div class="booth-gallery-item wide">
-        <img src="images/booth-walle-full-1.jpg" alt="Wall-E booth full view">
-        <div class="caption">Full booth - Wall-E 2025</div>
-      </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-walle-game-1.jpg" alt="Wall-E game detail 1">
-        <div class="caption">Game detail</div>
-      </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-walle-game-2.jpg" alt="Wall-E game detail 2">
-        <div class="caption">Game detail</div>
-      </div>
-      <div class="booth-gallery-item">
-        <img src="images/booth-walle-game-3.jpg" alt="Wall-E game detail 3">
-        <div class="caption">Game detail</div>
+      <div class="project-body">
+        <div class="project-category">Spring Carnival 2025</div>
+        <div class="project-title">Wall-E</div>
+        <p class="project-desc">"Repair Wall-E": players guide batteries through a magnetic maze to restore Wall-E's power, tracked on an Arduino-controlled LCD display.</p>
       </div>
     </div>
   </div>
@@ -891,6 +818,107 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
 
 <script>
 const projects = {
+  booth2026: {
+    cat: 'Spring Carnival 2026 · SDC Booth',
+    title: 'Beauty and the Beast',
+    body: `  <div class="booth-year-sub">Spring Carnival 2026 · <span style="color:var(--accent);">1st Place Independent · 1st Place Overall</span></div>
+  <p class="booth-desc-text">"Enchanted Objects" — a three-stage interactive game plus themed props rounding out the experience. Each game uses a soldered Arduino Nano, DFPlayer Mini, speaker, and magnetic reed switches. All pieces designed in Solidworks, 3D printed, laser cut, painted, and built from wood.</p>
+
+  <div class="booth-gallery" style="margin-bottom:1.5rem;grid-template-columns:1fr 1fr;">
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-outside.jpg" alt="Booth exterior">
+      <div class="caption">Outside</div>
+    </div>
+    <div class="booth-gallery-item">
+      <div style="position:relative;width:100%;height:100%;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/orT6fhL9eJk" allowfullscreen></iframe></div>
+      <div class="caption">Inside</div>
+    </div>
+  </div>
+
+  <p class="booth-desc-text"><strong>1&nbsp;&middot;&nbsp;The Storybook</strong> — A hinged wooden book with a reed switch. Opening the cover triggers a musical cue, starting the experience.</p>
+  <div class="booth-gallery" style="margin-bottom:1.5rem;grid-template-columns:1fr 1fr 1fr 1fr;">
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-book-progress.jpg" alt="Storybook in process">
+      <div class="caption">Book — in process</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-book-2.jpg" alt="Storybook detail">
+      <div class="caption">Book — detail</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-book.jpg" alt="Storybook finished">
+      <div class="caption">Book</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-book-3.jpg" alt="Storybook alternate view">
+      <div class="caption">Book — alternate view</div>
+    </div>
+  </div>
+
+  <p class="booth-desc-text"><strong>2&nbsp;&middot;&nbsp;The Dining Table</strong> — Players set the intricately decorated table with custom designed food props; reed switches beneath each position detect correct placement and trigger <em>Be Our Guest</em>.</p>
+  <div class="booth-gallery" style="margin-bottom:1.5rem;grid-template-columns:1fr 1fr 1fr 1fr;">
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-table-progress.jpg" alt="Table in process">
+      <div class="caption">Table — in process</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-props-cad.jpg.png" alt="Props CAD render">
+      <div class="caption">Props — CAD</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-table-built.jpg" alt="Table built">
+      <div class="caption">Table — built</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-table-final.jpg" alt="Final table">
+      <div class="caption">Table — final</div>
+    </div>
+  </div>
+
+  <p class="booth-desc-text"><strong>3&nbsp;&middot;&nbsp;The Enchanted Rose</strong> — A 3D magnetic jigsaw puzzle; reed switches detect when puzzle is solved. Completing it plays <em>Tale as Old as Time</em> while two semicircular programmable LED strips run a custom twinkling and fading sequence synced to the music.</p>
+  <div class="booth-gallery" style="margin-bottom:1.5rem;grid-template-columns:1fr 1fr 1fr 1fr;">
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-rose-cad.jpg" alt="Rose CAD render">
+      <div class="caption">Rose — CAD</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-rose-parts.jpg" alt="Rose puzzle parts">
+      <div class="caption">Rose — parts</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-rose-undone.jpg" alt="Rose puzzle undone">
+      <div class="caption">Rose — undone</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-batb-rose-done.jpg" alt="Rose puzzle completed">
+      <div class="caption">Rose — done</div>
+    </div>
+  </div>`
+  },
+  booth2025: {
+    cat: 'Spring Carnival 2025 · SDC Booth',
+    title: 'Wall-E',
+    body: `  <div class="booth-year-sub">Spring Carnival 2025 · <span style="color:var(--accent);">1st Place Independent</span></div>
+  <p class="booth-desc-text">"Repair Wall-E" - players reconnect batteries to checkpoints through a magnetic maze to restore Wall-E's power, tracked on an Arduino-controlled LCD display. Designed in SolidWorks; fabricated with laser cutting, 3D printing, and custom circuitry.</p>
+  <div class="booth-gallery">
+    <div class="booth-gallery-item wide">
+      <img src="images/booth-walle-full-1.jpg" alt="Wall-E booth full view">
+      <div class="caption">Full booth - Wall-E 2025</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-walle-game-1.jpg" alt="Wall-E game detail 1">
+      <div class="caption">Game detail</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-walle-game-2.jpg" alt="Wall-E game detail 2">
+      <div class="caption">Game detail</div>
+    </div>
+    <div class="booth-gallery-item">
+      <img src="images/booth-walle-game-3.jpg" alt="Wall-E game detail 3">
+      <div class="caption">Game detail</div>
+    </div>
+  </div>`
+  },
   metasurfaces: {
     cat: 'Research · CMU Honors Research',
     title: 'Current: Soft Interlocking Metasurfaces for Modular Soft Robotics',
@@ -935,7 +963,7 @@ const projects = {
   scrapbot: {
     cat: 'Capstone · CMU Mechanical Engineering',
     title: 'PHIL-UP: Autonomous Metal Scrap Collector',
-    body: `<img src="images/project-scrapbot.gif" alt="Autonomous metal scrap collector capstone" class="modal-img-full" style="width:100%;margin-bottom:1.25rem;">
+    body: `<img src="images/philup-hero.jpg" alt="PHIL-UP autonomous metal scrap collector" class="modal-img-full" style="width:100%;margin-bottom:1.25rem;">
     <div class="award-badge" style="margin-bottom:1rem;">🏆 Best Overall Capstone · Fall 2026 Design Expo</div>
     <p style="font-family:'DM Sans',sans-serif;font-size:0.75rem;color:var(--accent);font-weight:600;letter-spacing:0.06em;margin-bottom:0.75rem;">SOFTWARE, ELECTRICAL & INTEGRATION LEAD</p>
     <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">PHIL-UP is an autonomous robot that clears ferrous debris like screws, nails, and washers from makerspaces and workshops. It maps a room with LiDAR, sweeps it in a back-and-forth pattern, picks up debris with a permanent magnet under a servo-actuated rotating cover, and drives up a ramp to drop it at a disposal station. On a team of five, I led software and electrical development.</p>
@@ -947,8 +975,8 @@ const projects = {
       <li>DeWalt 20V drill battery into a 12V step-down converter, powering a ROS expansion board that drives the motors and supplies 5V to a Raspberry Pi 4</li>
       <li>Two 75:1 gearmotors with encoders for odometry, a servo for the magnet cover, and an RPLIDAR A1M8 connected to the Pi over USB</li>
     </ul>
-    <img src="images/philup-electrical.jpg" alt="PHIL-UP electrical system" style="width:100%;border:1px solid var(--border);">
-    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Electrical system outside the robot enclosure: drill battery, 12V step-down converter, ROS expansion board, Raspberry Pi 4, encoder motors, and 2D LiDAR.</p>
+    <img src="images/philup-electrical.jpg" alt="PHIL-UP labeled internals" style="display:block;width:auto;max-width:100%;margin:0 auto;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;text-align:center;">PHIL-UP internals: drill battery, step-down converter, 2D LiDAR, Raspberry Pi 4 and ROS board, cover servo, limit switch, main magnet, swivel cover, and LED eyes.</p>
     
     <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Software (ROS 2 Humble)</h4>
     <ul style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;padding-left:1.25rem;">
@@ -1138,7 +1166,7 @@ function openModal(id) {
   document.getElementById('modal-title').textContent = p.title;
   document.getElementById('modal-body').innerHTML = p.body;
   const overlay = document.getElementById('modal-overlay');
-  overlay.classList.toggle('full', !!document.querySelector(`#projects-grid .project-card[onclick="openModal('${id}')"]`));
+  overlay.classList.toggle('full', !!document.querySelector(`#projects-grid .project-card[onclick="openModal('${id}')"], #booth-grid .project-card[onclick="openModal('${id}')"]`));
   document.getElementById('modal-box').scrollTop = 0;
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -1154,7 +1182,7 @@ function closeModal(e) {
 function filterProjects(cat, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  document.querySelectorAll('.project-card').forEach(card => {
+  document.querySelectorAll('#projects-grid .project-card').forEach(card => {
     card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
   });
 }

@@ -268,7 +268,7 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
     </div>
     <div class="hero-stats fade-up fade-up-5">
       <div class="stat"><div class="stat-num">3.81</div><div class="stat-label">GPA</div></div>
-      <div class="stat"><div class="stat-num">5×</div><div class="stat-label">Dean's List</div></div>
+      <div class="stat"><div class="stat-num">6×</div><div class="stat-label">Dean's List</div></div>
     </div>
   </div>
 </div>
@@ -324,7 +324,7 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
         <p class="edu-degree">B.S. Mechanical Engineering · Robotics</p>
         <p class="edu-date">Pittsburgh, PA · Expected May 2027</p>
         <div class="honors">
-          <span class="honor-badge">Dean's List ×5</span>
+          <span class="honor-badge">Dean's List ×6</span>
         </div>
       </div>
     </div>
@@ -671,7 +671,7 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
       <!-- LIGHTSABER ARM -->
       <div class="project-card" data-cat="class" onclick="openModal('lightsaber')">
         <div class="project-img">
-          <img src="images/project-lightsaber.jpg" alt="Lightsaber-wielding robot arm" style="width:100%;height:100%;object-fit:cover;">
+          <img src="images/project-lightsaber-1.gif" alt="Lightsaber-wielding robot arm" style="width:100%;height:100%;object-fit:cover;">
         </div>
         <div class="project-body">
           <div class="project-category">Class Project · Robot Kinematics & Dynamics</div>
@@ -1019,8 +1019,12 @@ const projects = {
   lightsaber: {
     cat: 'Class Project · Robot Kinematics & Dynamics',
     title: 'Lightsaber-Wielding Robot Arm',
-    body: `<img src="images/project-lightsaber.jpg" alt="Lightsaber-wielding robot arm" class="modal-img-full" style="width:100%;margin-bottom:1.25rem;">
-    <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">For the 16-384 Robot Kinematics and Dynamics capstone (Fall 2026), my team of three programmed a 7-DOF xArm7 robot arm to wield a lightsaber, building its kinematics from scratch. We implemented forward kinematics from the arm's Denavit–Hartenberg parameters and derived the Jacobian, then used its pseudoinverse for inverse differential kinematics to step the end effector in any direction. For full inverse kinematics, we solved for joint angles with gradient descent and verified each solution through FK before sending it to the arm. For plane detection, we recorded the saber tip positions from the camera and fit a plane with SVD. The demo ends with our sword flourish, a smooth crescent-moon sweep of the blade. We also calibrated the gripper-to-tip transform, built ramped line and slerp-arc trajectories, and programmed a stab and a parry.</p>`
+    body: `<img src="images/project-lightsaber-1.gif" alt="Lightsaber-wielding robot arm" class="modal-img-full" style="width:100%;margin-bottom:1.25rem;">
+    <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">For the 16-384 Robot Kinematics and Dynamics capstone (Fall 2026), my team of three programmed a 7-DOF xArm7 robot arm to wield a lightsaber, building its kinematics from scratch. We implemented forward kinematics from the arm's Denavit–Hartenberg parameters and derived the Jacobian, then used its pseudoinverse for inverse differential kinematics to step the end effector in any direction. For full inverse kinematics, we solved for joint angles with gradient descent and verified each solution through FK before sending it to the arm. For plane detection, we recorded the saber tip positions from the camera and fit a plane with SVD. The demo ends with our sword flourish, a smooth crescent-moon sweep of the blade. We also calibrated the gripper-to-tip transform, built ramped line and slerp-arc trajectories, and programmed a stab and a parry.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem;">
+      <img src="images/project-lightsaber-2.gif" alt="Lightsaber arm demo 2" style="width:100%;border:1px solid var(--border);">
+      <img src="images/project-lightsaber-3.gif" alt="Lightsaber arm demo 3" style="width:100%;border:1px solid var(--border);">
+    </div>`
   },
   hikingchair: {
     cat: 'Class Project · Design & Manufacturing',

@@ -602,7 +602,7 @@ footer p{font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);f
         </div>
         <div class="project-body">
           <div class="project-category">Capstone · CMU Mechanical Engineering</div>
-          <div class="project-title">Current: PHIL-UP: Autonomous Metal Scrap Collector</div>
+          <div class="project-title">PHIL-UP: Autonomous Metal Scrap Collector</div>
           <p class="project-desc">Capstone project building an autonomous system to reliably collect metal debris from fab workshops and construction sites. Won Best Overall Capstone at the Fall 2026 Design Expo. Electrical Integration & Software Lead.</p>
         </div>
       </div>
@@ -934,34 +934,48 @@ const projects = {
   },
   scrapbot: {
     cat: 'Capstone · CMU Mechanical Engineering',
-    title: 'Current: PHIL-UP: Autonomous Metal Scrap Collector',
+    title: 'PHIL-UP: Autonomous Metal Scrap Collector',
     body: `<img src="images/project-scrapbot.gif" alt="Autonomous metal scrap collector capstone" class="modal-img-full" style="width:100%;margin-bottom:1.25rem;">
     <div class="award-badge" style="margin-bottom:1rem;">🏆 Best Overall Capstone · Fall 2026 Design Expo</div>
     <p style="font-family:'DM Sans',sans-serif;font-size:0.75rem;color:var(--accent);font-weight:600;letter-spacing:0.06em;margin-bottom:0.75rem;">SOFTWARE, ELECTRICAL & INTEGRATION LEAD</p>
-    <p style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">Uncleaned metal debris in fab workshops and construction sites is a safety hazard and labor-intensive to clean, with no automated solution on the market. This capstone project builds an autonomous system to reliably collect it.</p>
-
-    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Prototype 1: Software</h4>
-    <ul style="color:var(--muted);line-height:1.8;margin-bottom:0.75rem;padding-left:1.25rem;">
-      <li>Built a custom robot simulation in Gazebo (URDF model with differential drive, caster wheel, and LiDAR; a test environment with obstacles; mapped via SLAM Toolbox)</li>
-      <li><strong style="color:var(--text);">Waypoint generation node:</strong> generates a boustrophedon sweep path in row pairs, using A* for obstacle avoidance</li>
-      <li><strong style="color:var(--text);">Waypoint follower node:</strong> follows the generated waypoints and visualizes the sweep</li>
+    <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">PHIL-UP is an autonomous robot that clears ferrous debris like screws, nails, and washers from makerspaces and workshops. It maps a room with LiDAR, sweeps it in a back-and-forth pattern, picks up debris with a permanent magnet under a servo-actuated rotating cover, and drives up a ramp to drop it at a disposal station. On a team of five, I led software and electrical development.</p>
+    <p style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">In system testing PHIL-UP collected 85–95% of screws in an environment, released over 99% at the ramp, drove at 0.6 m/s, and cleaned a 100 sq. ft. area in about 6 minutes. At the Mechanical Engineering and TechSpark demos it ran without human intervention for about 2.5 hours, until its drill battery died.</p>
+    
+    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Electrical</h4>
+    <ul style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;padding-left:1.25rem;">
+      <li>Designed for minimal cable management, accessible drill-battery power, and reliable odometry and LiDAR data</li>
+      <li>DeWalt 20V drill battery into a 12V step-down converter, powering a ROS expansion board that drives the motors and supplies 5V to a Raspberry Pi 4</li>
+      <li>Two 75:1 gearmotors with encoders for odometry, a servo for the magnet cover, and an RPLIDAR A1M8 connected to the Pi over USB</li>
     </ul>
-    <img src="images/scrapbot-software.png" alt="Software prototype 1" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border);margin-bottom:1.5rem;">
-
-    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Prototype 1: Electrical</h4>
-    <ul style="color:var(--muted);line-height:1.8;margin-bottom:0.75rem;padding-left:1.25rem;">
-      <li>Designed around minimal cable management, accessible power via a drill battery, and reliable odometry and LiDAR data</li>
-      <li>Raspberry Pi 4 paired with a 2D LiDAR and 2 motors with encoders for odometry</li>
-      <li>Power stack: 18 to 22V drill battery feeding a 12V step-down converter and a ROS expansion board with motor drivers (12V to 5V)</li>
+    <img src="images/philup-electrical.jpg" alt="PHIL-UP electrical system" style="width:100%;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Electrical system outside the robot enclosure: drill battery, 12V step-down converter, ROS expansion board, Raspberry Pi 4, encoder motors, and 2D LiDAR.</p>
+    
+    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Software (ROS 2 Humble)</h4>
+    <ul style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;padding-left:1.25rem;">
+      <li><strong style="color:var(--text);">Simulation first:</strong> built a Gazebo simulation with a custom URDF (differential drive and LiDAR) and test rooms, including a 10×10 room with the ramp and obstacles, mapped with SLAM Toolbox</li>
+      <li><strong style="color:var(--text);">Robot setup:</strong> configured the Raspberry Pi with headless Ubuntu over SSH, and wrote a driver node that converts /cmd_vel commands into differential drive wheel commands, enabling teleoperation alongside LiDAR /scan data</li>
+      <li><strong style="color:var(--text);">Mapping:</strong> teleoperated the robot through the room with SLAM Toolbox, using LiDAR scans and URDF transforms, then saved the map and ramp position</li>
+      <li><strong style="color:var(--text);">Sweep planning:</strong> a waypoint generation node creates a boustrophedon sweep in row pairs, and a ramp initializer records the start pose so the robot covers the same room reliably across runs</li>
+      <li><strong style="color:var(--text);">Navigation:</strong> a waypoint adaptor uses Nav2 to follow the sweep while avoiding obstacles in real time</li>
+      <li><strong style="color:var(--text);">Ramp and drop-off:</strong> a ramp node drives up the ramp, turns the servo to release debris, and drives back down; if the robot is misaligned by 8° or stuck for over 3 s, it backs up, corrects its heading, and retries</li>
+      <li><strong style="color:var(--text);">Status eyes:</strong> an eye node turns navigation state into NeoPixel facial expressions</li>
     </ul>
-    <img src="images/scrapbot-electrical.png" alt="Electrical prototype 1" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border);margin-bottom:1.5rem;">
+    <img src="images/philup-software-architecture.png" alt="PHIL-UP ROS 2 software architecture" style="width:100%;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Full ROS 2 software architecture across mapping, waypoint generation, and autonomous cleaning.</p>
+    <img src="images/philup-sweep-algorithm.jpg" alt="PHIL-UP sweep algorithm" style="width:100%;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Sweeping algorithm: the planned waypoint path over the room (left) and the waypoint order on the saved map, ending at the ramp (right).</p>
+    
+    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Demo Videos</h4>
+    <div style="margin-bottom:1rem;"><div><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);margin-bottom:0.4rem;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/tiHlAKPRezc" allowfullscreen></iframe></div><p style="font-size:0.85rem;color:var(--muted);">PHIL-UP overview</p></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+      <div><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);margin-bottom:0.4rem;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/hrhz3yUJ6PY" allowfullscreen></iframe></div><p style="font-size:0.85rem;color:var(--muted);">Full sweep of the Design Expo environment</p></div>
+      <div><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);margin-bottom:0.4rem;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/XLBt33n_YXY" allowfullscreen></iframe></div><p style="font-size:0.85rem;color:var(--muted);">Full sweep of a room</p></div>
+      <div><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);margin-bottom:0.4rem;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/0DK62ukUG2A" allowfullscreen></iframe></div><p style="font-size:0.85rem;color:var(--muted);">Waypoint navigation</p></div>
+      <div><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);margin-bottom:0.4rem;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/zLUDJRtxDAA" allowfullscreen></iframe></div><p style="font-size:0.85rem;color:var(--muted);">Driving up the ramp with readjustment</p></div>
+    </div>
 
-    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Prototype 1: Mechanical</h4>
-    <ul style="color:var(--muted);line-height:1.8;margin-bottom:0.75rem;padding-left:1.25rem;">
-      <li>CAD design</li>
-      <li>Rotating sweeper design</li>
-    </ul>
-    <img src="images/scrapbot-mechanical.png" alt="Mechanical prototype 1" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border);margin-bottom:1.25rem;">`
+    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Lessons Learned</h4>
+    <p style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">Adopting Nav2 from the start would have saved time spent on a custom A* navigator that could not avoid obstacles in real time. Early odometry and URDF testing would have prevented later SLAM errors, and simply locking the caster wheel was one of the biggest navigation fixes, eliminating heading overshoot.</p>`
   },
   exo: {
     cat: 'Research · CMU MetaMobility Lab',
@@ -1019,7 +1033,7 @@ const projects = {
   lightsaber: {
     cat: 'Class Project · Robot Kinematics & Dynamics',
     title: 'Lightsaber-Wielding Robot Arm',
-    body: `<img src="images/project-lightsaber-1.gif" alt="Lightsaber-wielding robot arm" class="modal-img-full" style="width:100%;margin-bottom:1.25rem;">
+    body: `<img src="images/project-lightsaber-1.gif" alt="Lightsaber-wielding robot arm" style="display:block;width:auto;max-width:100%;max-height:70vh;margin:0 auto 1.25rem;border:1px solid var(--border);">
     <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">For the 16-384 Robot Kinematics and Dynamics capstone (Fall 2026), my team of three programmed a 7-DOF xArm7 robot arm to wield a lightsaber, building its kinematics from scratch. We implemented forward kinematics from the arm's Denavit–Hartenberg parameters and derived the Jacobian, then used its pseudoinverse for inverse differential kinematics to step the end effector in any direction. For full inverse kinematics, we solved for joint angles with gradient descent and verified each solution through FK before sending it to the arm. For plane detection, we recorded the saber tip positions from the camera and fit a plane with SVD. The demo ends with our sword flourish, a smooth crescent-moon sweep of the blade. We also calibrated the gripper-to-tip transform, built ramped line and slerp-arc trajectories, and programmed a stab and a parry.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem;">
       <img src="images/project-lightsaber-2.gif" alt="Lightsaber arm demo 2" style="width:100%;border:1px solid var(--border);">

@@ -947,6 +947,8 @@ const projects = {
       <li>DeWalt 20V drill battery into a 12V step-down converter, powering a ROS expansion board that drives the motors and supplies 5V to a Raspberry Pi 4</li>
       <li>Two 75:1 gearmotors with encoders for odometry, a servo for the magnet cover, and an RPLIDAR A1M8 connected to the Pi over USB</li>
     </ul>
+    <img src="images/philup-electrical.jpg" alt="PHIL-UP electrical system" style="width:100%;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Electrical system outside the robot enclosure: drill battery, 12V step-down converter, ROS expansion board, Raspberry Pi 4, encoder motors, and 2D LiDAR.</p>
     
     <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Software (ROS 2 Humble)</h4>
     <ul style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;padding-left:1.25rem;">
@@ -958,7 +960,20 @@ const projects = {
       <li><strong style="color:var(--text);">Ramp and drop-off:</strong> a ramp node drives up the ramp, turns the servo to release debris, and drives back down; if the robot is misaligned by 8° or stuck for over 3 s, it backs up, corrects its heading, and retries</li>
       <li><strong style="color:var(--text);">Status eyes:</strong> an eye node turns navigation state into NeoPixel facial expressions</li>
     </ul>
+    <img src="images/philup-software-architecture.png" alt="PHIL-UP ROS 2 software architecture" style="width:100%;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Full ROS 2 software architecture across mapping, waypoint generation, and autonomous cleaning.</p>
+    <img src="images/philup-sweep-algorithm.jpg" alt="PHIL-UP sweep algorithm" style="width:100%;border:1px solid var(--border);">
+    <p style="font-size:0.85rem;color:var(--muted);margin:0.4rem 0 1.5rem;">Sweeping algorithm: the planned waypoint path over the room (left) and the waypoint order on the saved map, ending at the ramp (right).</p>
     
+    <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Demo Videos</h4>
+    <div style="margin-bottom:1rem;"><div><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);margin-bottom:0.4rem;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/tiHlAKPRezc" allowfullscreen></iframe></div><p style="font-size:0.85rem;color:var(--muted);">PHIL-UP overview</p></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+      <div><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);margin-bottom:0.4rem;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/hrhz3yUJ6PY" allowfullscreen></iframe></div><p style="font-size:0.85rem;color:var(--muted);">Full sweep of the Design Expo environment</p></div>
+      <div><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);margin-bottom:0.4rem;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/XLBt33n_YXY" allowfullscreen></iframe></div><p style="font-size:0.85rem;color:var(--muted);">Full sweep of a room</p></div>
+      <div><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);margin-bottom:0.4rem;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/0DK62ukUG2A" allowfullscreen></iframe></div><p style="font-size:0.85rem;color:var(--muted);">Waypoint navigation</p></div>
+      <div><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);margin-bottom:0.4rem;"><iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/zLUDJRtxDAA" allowfullscreen></iframe></div><p style="font-size:0.85rem;color:var(--muted);">Driving up the ramp with readjustment</p></div>
+    </div>
+
     <h4 style="font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem;">Lessons Learned</h4>
     <p style="color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">Adopting Nav2 from the start would have saved time spent on a custom A* navigator that could not avoid obstacles in real time. Early odometry and URDF testing would have prevented later SLAM errors, and simply locking the caster wheel was one of the biggest navigation fixes, eliminating heading overshoot.</p>`
   },
@@ -1018,7 +1033,7 @@ const projects = {
   lightsaber: {
     cat: 'Class Project · Robot Kinematics & Dynamics',
     title: 'Lightsaber-Wielding Robot Arm',
-    body: `<img src="images/project-lightsaber-1.gif" alt="Lightsaber-wielding robot arm" class="modal-img-full" style="width:100%;margin-bottom:1.25rem;">
+    body: `<img src="images/project-lightsaber-1.gif" alt="Lightsaber-wielding robot arm" style="display:block;width:auto;max-width:100%;max-height:70vh;margin:0 auto 1.25rem;border:1px solid var(--border);">
     <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">For the 16-384 Robot Kinematics and Dynamics capstone (Fall 2026), my team of three programmed a 7-DOF xArm7 robot arm to wield a lightsaber, building its kinematics from scratch. We implemented forward kinematics from the arm's Denavit–Hartenberg parameters and derived the Jacobian, then used its pseudoinverse for inverse differential kinematics to step the end effector in any direction. For full inverse kinematics, we solved for joint angles with gradient descent and verified each solution through FK before sending it to the arm. For plane detection, we recorded the saber tip positions from the camera and fit a plane with SVD. The demo ends with our sword flourish, a smooth crescent-moon sweep of the blade. We also calibrated the gripper-to-tip transform, built ramped line and slerp-arc trajectories, and programmed a stab and a parry.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem;">
       <img src="images/project-lightsaber-2.gif" alt="Lightsaber arm demo 2" style="width:100%;border:1px solid var(--border);">
